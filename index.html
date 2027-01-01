@@ -298,10 +298,11 @@ render()
  function loadThread(){
    if(!/^https?:$/.test(location.protocol))return
    const lang=document.documentElement.lang
-   if(widget && widget.dataset.term===topic){
-     widget.dataset.lang=lang
-     host.querySelector('iframe')?.contentWindow.postMessage({giscus:{setConfig:{lang}}},'https://giscus.app')
-     return
+   if(widget && widget.dataset.term===topic && widget.dataset.lang===lang)return
+   if(widget && home){
+     const url=new URL(location.href)
+     url.searchParams.set('lang',lang)
+     history.replaceState(null,'',url)
    }
    widget=document.createElement('script')
    Object.assign(widget.dataset,{repo:'ErnestMin/avcs',repoId:'R_kgDOWpurVg',category:'Announcements',categoryId:'DIC_kwDOWpurVs4DO5AZ',mapping:'specific',term:topic,strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'dark',lang,loading:'lazy'})
