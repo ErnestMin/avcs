@@ -18,7 +18,16 @@
 @media(max-width:820px){.simgrid{grid-template-columns:1fr;gap:15px}.reportLink{margin:4px 0 0;display:table}.readtools button{padding:6px 10px;font-size:13px}.report .matrix>div{grid-template-columns:1fr;gap:5px}.report .plate{gap:6px}.report .plate>div{padding:10px}.resultcard p{min-height:0}}
 @media print{body:has(#reportReader[open])>:not(dialog),.readtools{display:none!important}body:has(#reportReader[open]),#reportReader[open]{overflow:visible!important;position:static;width:100%;height:auto;max-height:none;border-radius:0}#reportReader::backdrop{background:white}.report{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:11pt}.report .sheet{padding:0 10px}.report .band{padding:25px}.report h3{margin-top:20px}.report .matrix>div{padding:9px 0}}
  
-.legal{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:14px;break-inside:avoid}.legal a{color:#97f4c5;text-decoration:underline;text-underline-offset:4px}.report .legal{margin-top:30px;border-top:1px solid #b7c9c7;padding-top:18px}.report .legal a{color:#006456}.byline{color:#c1dede;margin-top:16px;font-size:14px}html[lang=ko] .legal [lang=en],html[lang=en] .legal [lang=ko]{display:none}@media print{.legal,.legal a{color:#173944!important;background:white;padding:5px}}</style>
+.legal{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:14px;break-inside:avoid}.legal a{color:#97f4c5;text-decoration:underline;text-underline-offset:4px}.report .legal{margin-top:30px;border-top:1px solid #b7c9c7;padding-top:18px}.report .legal a{color:#006456}.byline{color:#c1dede;margin-top:16px;font-size:14px}html[lang=ko] .legal [lang=en],html[lang=en] .legal [lang=ko]{display:none}@media print{.legal,.legal a{color:#173944!important;background:white;padding:5px}}</style><style>
+#comments{background:#0b1319;color:#f1f6f5;border-top:1px solid #2a3a42;padding:44px clamp(14px,4vw,42px);scroll-margin-top:24px}
+#comments h2{font-size:clamp(24px,4vw,36px);margin:8px 0 16px;color:inherit}
+#comments select{width:100%;font:inherit;color:inherit;background:#152630;padding:12px;border:1px solid #45616b;border-radius:8px;text-overflow:ellipsis}
+#comments p{font-size:14px;color:#adbec7;margin:14px 0 26px}
+#comments a,.discuss{color:#97f4c5;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.discuss{display:inline-block;margin:14px 0 4px}
+#reportReader .discuss{color:#12634e;margin:0 6% 32px}
+@media print{#comments,.discuss{display:none!important}}
+</style>
 <header><a class="brand" href="#top"><svg width="31" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M3 29 16 5 29 29M9 19H23" stroke="#97f4c5" fill="none" stroke-width="3"/><g fill="#97f4c5"><circle cx="16" cy="5" r="4"/><circle cx="4" cy="28" r="4"/><circle cx="28" cy="28" r="4"/></g></svg>AVCS</a><nav><a href="#road" data-en="Roadmap">로드맵</a><a href="#atlas" data-en="Notes">연구 노트</a><a href="#lab" data-en="Demo">실험실</a><button id="lang">English</button></nav></header>
 <main id="top">
 <section class="hero"><div><div class="mono">AGENT-NATIVE VERSION CONTROL SYSTEM</div>
@@ -38,7 +47,11 @@
 <section id="atlas"><small>02 / RESEARCH ATLAS</small><h2 data-en="Inside the research">연구 노트와 다이어그램</h2><p data-en="Nine illustrated notes connect project goals, version control and audit evidence.">사업 목표부터 형상관리와 감리까지, 아홉 가지 주제를 그림으로 살펴보세요.</p><div class="shelf"><aside id="topics"></aside><article id="paper" class="paper" tabindex="-1"></article></div></section>
 <section id="lab"><small>03 / INTERACTIVE CASES</small><h2 data-en="Five decisions in software delivery">SI 프로젝트에서 마주치는 다섯 가지 결정</h2><p data-en="Select a case, change the conditions and record your assessment. These are synthetic scenarios. No live systems or approvals are affected.">사례를 고르고 조건을 바꾼 뒤 판정 결과를 비교하세요. 모두 합성 시나리오로, 실제 시스템이나 승인 기록에 영향을 주지 않습니다.</p><div class="tabs" id="cases"></div><div id="sim" class="console"></div><div role="status" class="sr" id="announce"></div></section>
 <section class="split"><div><small>04 / SYSTEMS INTEGRATION</small><h2 data-en="From requirements to acceptance">요구사항부터 인수까지</h2></div><p data-en="In systems integration projects, one requirement may span specifications, code, database migrations and tests. When it changes, which approvals still hold? AVCS studies how to answer that question before final acceptance.">SI 프로젝트에서는 요구사항 하나가 설계서와 코드, 데이터 이관, 테스트에 걸쳐 있습니다. 요구사항이 바뀌면 어떤 승인이 여전히 유효할까요? AVCS는 인수 전에 그 답을 확인할 방법을 연구합니다.</p></section>
-</main><footer><div class="legal"><span>© 2027 Ernest Min</span><a lang="ko" href="rights.html?lang=ko#home" target="_blank" rel="noopener">이용 조건 및 출처 표기 ↗</a><a lang="en" href="rights.html?lang=en#home" target="_blank" rel="noopener">Usage &amp; attribution ↗</a></div><a href="#top" data-en="Back to top ↑">처음으로 ↑</a></footer>
+<div id="comments" role="region" tabindex="-1" aria-labelledby="threadTitle">
+<small>AVCS / DISCUSSIONS</small><h2 id="threadTitle"></h2>
+<select id="topic" aria-labelledby="threadTitle"></select>
+<p><span id="commentHint"></span> <a href="https://github.com/ErnestMin/avcs/discussions" target="_blank" rel="noopener">GitHub Discussions ↗</a></p>
+<div class="giscus"></div></div></main><footer><div class="legal"><span>© 2027 Ernest Min</span><a lang="ko" href="rights.html?lang=ko#home" target="_blank" rel="noopener">이용 조건 및 출처 표기 ↗</a><a lang="en" href="rights.html?lang=en#home" target="_blank" rel="noopener">Usage &amp; attribution ↗</a></div><a href="#top" data-en="Back to top ↑">처음으로 ↑</a></footer>
 <dialog id="reportReader" aria-label="AVCS Research"><div class="readtools"><button id="reportLang"></button><button id="printReport"></button><button id="closeReport"></button></div><div id="reportBody"></div></dialog><script>
 const notes=[
 ['선행 작업과 병목','Where does work stall?','대기 시작 기록만으로 지연 시간을 알 수 없습니다. 독립 작업을 먼저 시작하는 방식과 순차 착수를 비교하는 실험을 설계했습니다. 성능 차이는 아직 측정하지 않았습니다.','A start timestamp alone cannot tell us how much time was lost. We designed a comparison of early and sequential starts. The performance effect remains unmeasured.'],
@@ -275,4 +288,71 @@ el('.steps').innerHTML='<i></i>'.repeat(notes.length);selectGroup(selectedGroup,
 el('#lang').onclick=()=>{en=!en;render()};
 
 render()
+</script><script>
+(()=>{
+ const fixed='', home=!fixed
+ const q=s=>document.querySelector(s), box=q('#comments'), menu=q('#topic'), host=q('.giscus')
+ const num=i=>String(i+1).padStart(2,'0')
+ let topic=fixed||new URLSearchParams(location.search).get('topic')||'AVCS'
+ let widget
+ function loadThread(){
+   if(!/^https?:$/.test(location.protocol))return
+   const lang=document.documentElement.lang
+   if(widget && widget.dataset.term===topic){
+     widget.dataset.lang=lang
+     host.querySelector('iframe')?.contentWindow.postMessage({giscus:{setConfig:{lang}}},'https://giscus.app')
+     return
+   }
+   widget=document.createElement('script')
+   Object.assign(widget.dataset,{repo:'ErnestMin/avcs',repoId:'R_kgDOWpurVg',category:'Announcements',categoryId:'DIC_kwDOWpurVs4DO5AZ',mapping:'specific',term:topic,strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'dark',lang,loading:'lazy'})
+   widget.async=true
+   widget.crossOrigin='anonymous'
+   widget.src='https://giscus.app/client.js'
+   host.replaceChildren(widget)
+ }
+ function choose(id){
+   topic=menu.value=id
+   const u=new URL(location.href)
+   u.searchParams.set('topic',id)
+   u.searchParams.set('lang',document.documentElement.lang)
+   u.hash='comments'
+   try{history.replaceState(null,'',u)}catch{}
+   loadThread()
+   box.focus({preventScroll:true})
+   box.scrollIntoView()
+ }
+ function sync(){
+   const t=(ko,en)=>document.documentElement.lang==='ko'?ko:en
+   q('#threadTitle').textContent=(fixed?fixed+' · ':'')+t('연구 토론','Research discussion')
+   q('#commentHint').textContent=t('댓글은 공개됩니다. 작성하려면 GitHub로 로그인하세요.','Comments are public. Sign in with GitHub to join the discussion.')
+   menu.hidden=!home
+   if(home){
+     menu.replaceChildren(new Option(t('AVCS 전체 의견','AVCS general discussion'),'AVCS'))
+     const link=(target,label,getId)=>{
+       const a=document.createElement('a')
+       a.href='#comments'
+       a.className='discuss'
+       a.textContent=label+' ↓'
+       a.onclick=e=>{e.preventDefault();const id=getId();if(dialog.open)dialog.close();choose(id)}
+       target.append(a)
+     }
+     notes.forEach((n,i)=>{
+       const id='R'+num(i)
+       menu.add(new Option(id+' · '+t(n[0],n[1]),'AVCS '+id))
+       link(document.querySelectorAll('#list details p')[i],t(id+' 댓글 보기',id+' comments'),()=> 'AVCS '+id)
+     })
+     document.querySelectorAll('#cases button').forEach((b,i)=>menu.add(new Option(t('사례 ','Case ')+b.textContent,'AVCS Case '+num(i))))
+     q('#lab .discuss')?.remove()
+     link(q('#lab'),t('이 사례 토론하기','Discuss this case'),()=> 'AVCS Case '+num(mode))
+     q('#reportReader .discuss')?.remove()
+     link(dialog,t('보고서 토론하기','Discuss this report'),()=> 'AVCS '+location.hash.slice(1))
+     menu.value=topic
+     if(!menu.value)topic=menu.value='AVCS'
+   }
+   loadThread()
+ }
+ menu.onchange=()=>choose(menu.value)
+ q(home?'#lang':'#change').addEventListener('click',sync)
+ sync()
+})()
 </script></html>
