@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Ernest Min"><title>AVCS · 이용 조건 및 출처 표기 | Usage &amp; attribution</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(89%,840px);background:#0b1319;color:#edf7f6;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}html[lang=en] body{word-break:normal}html[lang=en] [lang=ko],html[lang=ko] [lang=en]{display:none}header,.cite,footer{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #30434d}a{color:#97f4c5}header a{font:800 23px Arial;text-decoration:none}button{cursor:pointer;border-radius:9px;border:1px solid #4f7476;padding:9px 14px;color:#97f4c5;background:transparent;font:inherit;font-size:14px}button:hover,button:focus-visible{background:#97f4c5;color:#0b1319}main{margin:54px 0}small,h3{color:#97f4c5;font:600 13px monospace;letter-spacing:.07em}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.05em;line-height:1.2;margin:15px 0 24px}h2{font-size:22px;margin:36px 0 14px}.terms{color:#c8d7df}.credit{break-inside:avoid;background:#11222a;border:1px solid #304754;border-radius:14px;padding:20px;margin-bottom:14px;scroll-margin:16px}.credit:target{border-color:#97f4c5}h3{margin:0 0 10px}.citation{flex:1 1 320px;user-select:all}.credit [role=status]{font-size:14px;color:#97f4c5}footer{border-top:1px solid #30434d;border-bottom:none;color:#acbbc5;font-size:14px}@media print{button,footer a{display:none}body,.credit,.terms,small,h3,a{background:white;color:#101d25}main{margin:10px 0}}
+</style><header><a id="brand" href="index.html">AVCS</a><button id="language">English</button></header>
+<main><small>ERNEST MIN　 /　 AVCS</small><h1><span lang="ko">이용 조건 및 출처 표기</span><span lang="en">Usage &amp; attribution</span></h1>
+<p class="terms"><span lang="ko">본문·그림·사례를 인용하거나 허락받아 재사용할 때는 Ernest Min, 자료명, 연도와 공개된 원문 링크를 이용한 부분 가까이에 표시해 주세요. 번역·수정한 경우 그 사실도 밝혀 주세요.</span><span lang="en">When quoting or reusing text, diagrams or examples with permission, credit Ernest Min near the material. Include the title, year and original link when available. Identify translations and modifications.</span></p><h2><span lang="ko">자료별 출처 복사</span><span lang="en">Copy a citation</span></h2><section id="home" class="credit" data-work=""><h3>AVCS</h3><div class="cite"><div class="citation"><span lang="ko">Ernest Min (2027). 「AI Agent 시대, 형상관리를 다시 생각하다」. AVCS.</span><span lang="en">Ernest Min (2027). “Rethinking Version Control for the Age of AI Agents” AVCS.</span></div><button class="copySource"><span lang="ko">출처 복사</span><span lang="en">Copy citation</span></button></div><span role="status"></span></section><section id="R01" class="credit" data-work="AVCS-R01"><h3>AVCS-R01</h3><div class="cite"><div class="citation"><span lang="ko">Ernest Min (2026). 「선행 PR은 무엇을 막았는가?」. AVCS-R01.</span><span lang="en">Ernest Min (2026). “What did the prerequisite PR actually block?” AVCS-R01.</span></div><button class="copySource"><span lang="ko">출처 복사</span><span lang="en">Copy citation</span></button></div><span role="status"></span></section><section id="R02" class="credit" data-work="AVCS-R02"><h3>AVCS-R02</h3><div class="cite"><div class="citation"><span lang="ko">Ernest Min (2027). 「Git은 어디까지 기록할 수 있는가?」. AVCS-R02.</span><span lang="en">Ernest Min (2027). “What can Git represent?” AVCS-R02.</span></div><button class="copySource"><span lang="ko">출처 복사</span><span lang="en">Copy citation</span></button></div><span role="status"></span></section><h2><span lang="ko">이용 허락의 범위</span><span lang="en">Scope of permission</span></h2><p class="terms"><span lang="ko">출처 표시만으로 전재·배포·번역·수정이 허용되지는 않습니다. 법령이나 별도 이용 조건이 허용하는 범위를 넘어서는 이용에는 사전 허락이 필요합니다. 제3자 자료에는 해당 권리자의 조건이 적용됩니다.</span><span lang="en">Attribution alone does not grant permission to reproduce, distribute, translate or adapt this material. Obtain prior permission unless permitted by law or separate terms. Third-party material remains subject to its own terms.</span></p></main><footer>© 2026–2027 Ernest Min<a id="return" href="index.html"><span lang="ko">연구 페이지로 돌아가기 →</span><span lang="en">Return to research →</span></a></footer><script>
+function sourceLine(box){
+ const lang=document.documentElement.lang
+ const text=box.querySelector('.citation [lang="'+lang+'"]')
+ if(location.protocol==='https:'&&location.hostname==='ernestmin.github.io'&&location.pathname.startsWith('/avcs/')&&!text.querySelector('a')){
+ const url=new URL('index.html',location.href)
+ if(box.dataset.work&&location.pathname.split('/').pop()!==box.dataset.work+'.html')url.hash=box.dataset.work.slice(-3)
+ const link=document.createElement('a')
+ link.href=url.href;link.textContent=url.href;text.append(' · ',link)
+ }
+ return text.textContent
+}
+function updateSources(){document.querySelectorAll('.credit').forEach(box=>{sourceLine(box);box.querySelector('[role=status]').textContent=''})}
+document.addEventListener('click',async event=>{
+ const btn=event.target.closest('.copySource');if(!btn)return
+ const box=btn.closest('.credit'),msg=box.querySelector('[role=status]'),eng=document.documentElement.lang==='en'
+ const text=sourceLine(box)
+ try{await navigator.clipboard.writeText(text);msg.textContent=eng?'Citation copied.':'출처를 복사했습니다.'}
+ catch{const range=document.createRange();range.selectNodeContents(box.querySelector('.citation [lang="'+(eng?'en':'ko')+'"]'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);msg.textContent=eng?'Citation selected. Press ⌘C or Ctrl+C.':'출처를 선택했습니다. ⌘C 또는 Ctrl+C로 복사하세요.'}
+})
+updateSources()
+
+
+function setLanguage(lang){
+document.documentElement.lang=lang
+document.getElementById('language').textContent=lang==='ko'?'English':'한국어'
+const target=['#R01','#R02'].includes(location.hash)?location.hash:''
+document.getElementById('return').href='index.html?lang='+lang+target
+document.getElementById('brand').href='index.html?lang='+lang
+updateSources()
+}
+setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'ko')
+document.getElementById('language').onclick=()=>setLanguage(document.documentElement.lang==='ko'?'en':'ko')
+</script></html>
